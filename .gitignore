@@ -1,0 +1,15 @@
+/.gradle/
+/.kotlin/
+/.idea/
+*.iml
+**/build/
+/local.properties
+/media-input/
+/model-input/
+/outputs/
+/tools/
+*.apk
+*.aab
+*.jks
+*.keystore
+hs_err_pid*.log
