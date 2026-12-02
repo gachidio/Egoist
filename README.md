@@ -31,7 +31,7 @@ Egoist does one thing: once explicitly activated, it listens locally through the
 
 ## Download & Installation
 
-Download the latest ARM64 APK (`Egoist-v1.2.2-public-arm64.apk`) from [**GitHub Releases**](https://github.com/Gleb-spe/Egoist/releases/latest).
+Download the latest ARM64 APK (`Egoist-v1.2.2-public-arm64.apk`) from [**GitHub Releases**](https://github.com/gachidio/Egoist/releases/latest).
 
 The public release APK bundles redistribution-safe demonstration media (a 5-second monochrome animation using Friedrich Engels's 1892 public-domain sketch of Max Stirner and an original 18.25-second synthesized soundtrack). You can import your own video edit and soundtrack directly in **Settings** after installation.
 
