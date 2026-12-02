@@ -111,6 +111,11 @@ On Windows PowerShell, use `.\gradlew.bat` instead of `./gradlew`. Output APKs a
 - Aggressive OEM battery savers may suspend background foreground services unless exempted in system settings.
 - When headphones or Bluetooth audio devices are connected and Android cannot verify exclusive built-in speaker output, Egoist intentionally keeps audio muted rather than risking loud output into headphones.
 
+## Credits
+
+- **Original Max Stirner edit:** `pheo0907` (not bundled in the public APK; custom media can be selected in **Settings**)
+- **Co-authors:** ChatGPT and Gemini
+
 ## Licenses
 
 - Original Egoist source code and bundled demonstration media are released under the [MIT License](LICENSE).
