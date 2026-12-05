@@ -3,7 +3,7 @@
 [Русская версия](README.ru.md)
 
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/stirner_portrait.png" width="180" alt="Portrait of Max Stirner (Friedrich Engels, 1892)" />
+  <img src="app/src/main/res/drawable-nodpi/stirner_portrait.jpg" width="180" alt="Portrait of Max Stirner" />
 </p>
 
 A completely unnecessary offline Android app that triggers a Max Stirner edit whenever someone says «нет».
@@ -31,14 +31,14 @@ Egoist does one thing: once explicitly activated, it listens locally through the
 
 ## Download & Installation
 
-Download the latest ARM64 APK (`Egoist-v1.2.2-public-arm64.apk`) from [**GitHub Releases**](https://github.com/gachidio/Egoist/releases/latest).
+Download the latest ARM64 APK (`Egoist-v1.2.2-arm64.apk`) from [**GitHub Releases**](https://github.com/gachidio/Egoist/releases/latest).
 
-The public release APK bundles redistribution-safe demonstration media (a 5-second monochrome animation using Friedrich Engels's 1892 public-domain sketch of Max Stirner and an original 18.25-second synthesized soundtrack). You can import your own video edit and soundtrack directly in **Settings** after installation.
+The release APK bundles the Max Stirner video edit, soundtrack, and portrait directly inside the app. You can also import your own video edit and soundtrack offline in **Settings** at any time.
 
 1. Open the downloaded `.apk` file on your Android device and allow installation from your file manager or browser if prompted, or install over USB debugging with ADB:
 
    ```bash
-   adb install -r Egoist-v1.2.2-public-arm64.apk
+   adb install -r Egoist-v1.2.2-arm64.apk
    ```
 
 2. Note on signing keys: switching between the GitHub release APK and a locally built APK requires uninstalling the existing copy first if their signing certificates differ.
@@ -58,20 +58,7 @@ Long-running background monitoring with the screen off or after swiping the acti
 
 ## Replacing Media
 
-### On the phone (recommended)
-
 Open **Settings** in Egoist and tap **Change edit** (MP4 or WebM) or **Change soundtrack** (MP3, AAC/M4A, OGG, FLAC, or WAV). Egoist validates hardware decoder support and copies the selected file into private offline app storage. Tap **Restore default edit** or **Restore default soundtrack** at any time to revert either track independently.
-
-### At build time (optional personal build)
-
-Place custom files in the git-ignored `media-input/` directory at the project root and pass `-PegoistLocalMedia=true` to Gradle:
-
-```text
-media-input/
-    stirner_edit.mp4
-    stirner_music.mp3
-    stirner_portrait.png
-```
 
 ## Offline Recognition & Privacy
 
@@ -97,7 +84,7 @@ Run debug build, unit tests, and lint:
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-Build the minified ARM64 release APK (with R8 and demonstration media):
+Build the minified ARM64 release APK (with R8):
 
 ```bash
 ./gradlew :app:assembleRelease :app:lintRelease -PegoistAbi=arm64-v8a
@@ -113,11 +100,11 @@ On Windows PowerShell, use `.\gradlew.bat` instead of `./gradlew`. Output APKs a
 
 ## Credits
 
-- **Original Max Stirner edit:** `pheo0907` (not bundled in the public APK; custom media can be selected in **Settings**)
+- **Original Max Stirner edit:** `pheo0907`
 - **Co-authors:** ChatGPT and Gemini
 
 ## Licenses
 
-- Original Egoist source code and bundled demonstration media are released under the [MIT License](LICENSE).
-- The bundled Max Stirner portrait is derived from Friedrich Engels's 1892 sketch ([public domain](https://commons.wikimedia.org/wiki/File:Friedrich_Engels_-_Max_Stirner_%281892%29_V02-1.2_raw.jpg)).
+- Original Egoist source code is released under the [MIT License](LICENSE).
+- Bundled third-party media (video edit, soundtrack, and portrait) remain the property of their respective owners.
 - Bundled speech models and runtime libraries retain their respective licenses: ONNX Runtime (`MIT`), Silero VAD v4 (`MIT`), Small Zipformer2 Russian (`Apache-2.0`), and the Egoist KWS head trained on the MLCommons Multilingual Spoken Words Corpus (`CC BY 4.0` attribution). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `app/src/main/assets/licenses/` for complete notices.

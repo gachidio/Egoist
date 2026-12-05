@@ -237,8 +237,6 @@ private fun EgoistApp(
                 microphoneAllowed = microphoneAllowed,
                 notificationsAllowed = notificationsAllowed,
                 overlayAllowed = overlayAllowed,
-                demonstrationVideo = remember(activity) { usesDemonstrationMedia(activity, MediaKind.VIDEO) },
-                demonstrationAudio = remember(activity) { usesDemonstrationMedia(activity, MediaKind.AUDIO) },
                 importingKind = importingKind,
                 onBack = { settingsOpen = false },
                 onLanguage = { english -> scope.launch { store.setEnglish(english) } },
@@ -252,7 +250,7 @@ private fun EgoistApp(
             HomeScreen(
                 uiState = uiState,
                 activationCount = settings.count,
-                portrait = remember(activity) { bundledPortrait(activity) },
+                portrait = R.drawable.stirner_portrait,
                 onSettings = { settingsOpen = true },
                 onToggle = {
                     if (uiState.armed || uiState.mode == Mode.STARTING) {

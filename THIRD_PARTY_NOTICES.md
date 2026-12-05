@@ -19,8 +19,6 @@
 
 ## Bundled media assets
 
-- **Max Stirner portrait** drawn by Friedrich Engels in 1892 and first published in 1898. The bundled image is a grayscale crop of the Wikimedia Commons scan. The demonstration video uses the same crop with inverted tones. [Source and public-domain designation](https://commons.wikimedia.org/wiki/File:Friedrich_Engels_-_Max_Stirner_%281892%29_V02-1.2_raw.jpg)
-- **Demonstration video and soundtrack** use original titles, animation and synthesized music created for Egoist. The original material is covered by the project's proposed [MIT license](LICENSE).
-- **Personal media** are supplied via the ignored `media-input/` directory and packaged only when a local build explicitly enables it. Their owners retain their respective rights.
+- **Bundled video edit, soundtrack, and portrait** (`stirner_edit.mp4`, `stirner_music.mp3`, `stirner_portrait.jpg`) are included directly in the app resources; their respective authors and owners retain their rights. Original Max Stirner edit credit: `pheo0907`.
 
 The APK contains the notices and license texts under `assets/licenses/`.

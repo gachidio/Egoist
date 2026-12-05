@@ -1,6 +1,5 @@
 package com.egoist.app
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
 import android.media.MediaCodecList
@@ -88,10 +87,8 @@ internal class SettingsStore(context: Context) {
     }
 
     suspend fun mediaSources(current: Settings, kind: MediaKind): MediaSources = withContext(Dispatchers.IO) {
-        val optional = if (kind == MediaKind.VIDEO) "local_video" else "local_audio"
-        val demo = if (kind == MediaKind.VIDEO) R.raw.demo_video else R.raw.demo_audio
-        val local = stagedResource(app, optional, "raw")
-        val bundled = "android.resource://${app.packageName}/${if (local != 0) local else demo}".toUri()
+        val bundledRes = if (kind == MediaKind.VIDEO) R.raw.stirner_edit else R.raw.stirner_music
+        val bundled = "android.resource://${app.packageName}/$bundledRes".toUri()
         val replacement = availableMediaFile(mediaDirectory, current.media(kind))?.let(Uri::fromFile)
         MediaSources(replacement ?: bundled, bundled)
     }
@@ -141,17 +138,6 @@ internal fun localized(context: Context, english: Boolean): Context {
     val config = Configuration(context.resources.configuration).apply { setLocale(locale) }
     return context.createConfigurationContext(config)
 }
-
-internal fun bundledPortrait(context: Context): Int =
-    stagedResource(context, "local_portrait", "drawable").takeIf { it != 0 } ?: R.drawable.stirner_portrait
-
-// The private inputs are optional and are absent from distribution source builds.
-@SuppressLint("DiscouragedApi")
-private fun stagedResource(context: Context, name: String, type: String): Int =
-    context.resources.getIdentifier(name, type, context.packageName)
-
-internal fun usesDemonstrationMedia(context: Context, kind: MediaKind): Boolean =
-    stagedResource(context, if (kind == MediaKind.VIDEO) "local_video" else "local_audio", "raw") == 0
 
 internal fun availableMediaFile(directory: File, selection: MediaSelection?): File? {
     val name = selection?.file ?: return null

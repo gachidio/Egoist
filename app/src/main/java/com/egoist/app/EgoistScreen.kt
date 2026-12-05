@@ -329,8 +329,6 @@ internal fun SettingsScreen(
     microphoneAllowed: Boolean,
     notificationsAllowed: Boolean,
     overlayAllowed: Boolean,
-    demonstrationVideo: Boolean,
-    demonstrationAudio: Boolean,
     importingKind: MediaKind?,
     onBack: () -> Unit,
     onLanguage: (Boolean) -> Unit,
@@ -388,7 +386,6 @@ internal fun SettingsScreen(
                     actionChange = R.string.action_change_video,
                     actionRestore = R.string.action_restore_video,
                     fileName = settings.videoName,
-                    demonstration = demonstrationVideo,
                     busy = importingKind == MediaKind.VIDEO,
                     controlsEnabled = importingKind == null,
                     onPick = { onPickMedia(MediaKind.VIDEO) },
@@ -400,7 +397,6 @@ internal fun SettingsScreen(
                     actionChange = R.string.action_change_audio,
                     actionRestore = R.string.action_restore_audio,
                     fileName = settings.audioName,
-                    demonstration = demonstrationAudio,
                     busy = importingKind == MediaKind.AUDIO,
                     controlsEnabled = importingKind == null,
                     onPick = { onPickMedia(MediaKind.AUDIO) },
@@ -491,7 +487,6 @@ private fun MediaSetting(
     @StringRes actionChange: Int,
     @StringRes actionRestore: Int,
     fileName: String?,
-    demonstration: Boolean,
     busy: Boolean,
     controlsEnabled: Boolean,
     onPick: () -> Unit,
@@ -502,7 +497,6 @@ private fun MediaSetting(
         text = when {
             busy -> stringResource(R.string.media_importing)
             fileName != null -> fileName.ifBlank { stringResource(R.string.media_selected) }
-            demonstration -> stringResource(R.string.media_demo)
             else -> stringResource(R.string.media_default)
         },
         color = SecondaryInk,

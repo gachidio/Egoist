@@ -45,7 +45,6 @@
     <string name="media_video">Edit</string>
     <string name="media_audio">Soundtrack</string>
     <string name="media_default">Built-in file</string>
-    <string name="media_demo">Demonstration file</string>
     <string name="media_selected">Selected file</string>
     <string name="media_importing">Importing file…</string>
     <string name="action_change_video">Change edit</string>
